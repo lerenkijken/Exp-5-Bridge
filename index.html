@@ -72,15 +72,15 @@ async function full_script_async_wrapper(){
 
 
     // manually set testing mode
-    // testing_mode = false
+    // testing_mode = true
 
     if (testing_mode) {
         document.body.style.backgroundImage = `url("bgimg.png")`
     }
     const exp_conditions = ['systematic', 'free']
-    const search_condition = jsPsych.randomization.sampleWithoutReplacement(exp_conditions, 1)[0]
+    const search_condition = 'systematic' // jsPsych.randomization.sampleWithoutReplacement(exp_conditions, 1)[0]
 
-    let exp_version = '0_3_4'
+    let exp_version = '0_3_5'
     const exp_id = 'exp_5_v'+exp_version
     console.log("Exp id: ", exp_id)
     
@@ -678,24 +678,21 @@ async function full_script_async_wrapper(){
             choices:() => [h2_button_html('Verder >')],
             prompt:() => {
                 if (search_condition == 'free') { // red
-                    return `<p style='padding:0em;margin:0.1em'>1. ${interaction_type(true)} bovenin op een camerabeeld om het te openen.`+
-                           `<br>2. ${interaction_type(true)} in ALLE DRIE de camerabeelden op het RODE vlak om met een oog-icoontje te bevestigen dat je het hebt bekeken.`+
-                           `<br>Dan kun je verder!</p>`
+                    return `<p style='padding:0em;margin:0.1em'>• ${interaction_type(true)} bovenaan op een camerabeeld om het te openen.`+
+                           `<br>• ${interaction_type(true)} in alle drie de camerabeelden op het RODE vlak om het oogicoontje te plaatsen. Zo bevestig je dat je het vlak hebt bekeken.`+
+                           `<br>• Dan kun je verder!</p>`
                 } else if (event_id == '26') {  // blue
-                    return `<p style='padding:0em;margin:0.1em'>1. ${interaction_type(true)} eerst bovenin op het camerabeeld LINKS om het te openen.`+
-                           `<br>2. ${interaction_type(true)} op het BLAUWE vlak om met een oog-icoontje te bevestigen dat je het hebt bekeken.`+
-                           `<br>3. Plaats dan de oog-icoontjes ook voor het MIDDELSTE beeld, en als laatste bij het beeld RECHTS.`+
-                           `<br>Dan kun je verder!</p>`
+                    return `<p style='padding:0em;margin:0.1em'>• ${interaction_type(true)} bovenaan op het camerabeeld van stap 1 om het te openen.`+
+                           `<br>• ${interaction_type(true)} op het BLAUWE vlak om het oogicoontje te plaatsen. Zo bevestig je dat je het vlak hebt bekeken.`+
+                           `<br>• Doe dit ook voor stap 2 en als laatste voor stap 3. Dan kun je verder!`
                 } else if (event_id == '27'){ // green
-                    return `<p style='padding:0em;margin:0.1em'>1. ${interaction_type(true)} eerst bovenin op het camerabeeld LINKS om het te openen.`+
-                           `<br>2. ${interaction_type(true)} op het GROENE vlak om met een oog-icoontje te bevestigen dat je het hebt bekeken.`+
-                           `<br>3. Plaats dan de oog-icoontjes ook voor het MIDDELSTE beeld, en als laatste bij het beeld RECHTS.`+
-                           `<br>Dan kun je verder!</p>`
+                    return `<p style='padding:0em;margin:0.1em'>• ${interaction_type(true)} bovenaan op het camerabeeld van stap 4 om het te openen.`+
+                           `<br>• ${interaction_type(true)} op het GROENE vlak om het oogicoontje te plaatsen. Zo bevestig je dat je het vlak hebt bekeken.`+
+                           `<br>• Doe dit ook voor stap 5 en als laatste voor stap 6. Dan kun je verder!`
                 } else if (event_id == '28') {// yellow
-                    return `<p style='padding:0em;margin:0.1em'>1. ${interaction_type(true)} eerst bovenin op het camerabeeld LINKS om het te openen.`+
-                           `<br>2. ${interaction_type(true)} op <strong>BEIDE</strong> GELE vlakken om met 2 oog-icoontjes te bevestigen dat je het hebt bekeken.`+
-                           `<br>3. Plaats dan de oog-icoontjes ook voor het MIDDELSTE beeld, en als laatste bij het beeld RECHTS.`+
-                           `<br>Dan kun je verder!</p>`
+                    return `<p style='padding:0em;margin:0.1em'>• ${interaction_type(true)} bovenaan op het camerabeeld van stap 7 om het te openen.`+
+                           `<br>• ${interaction_type(true)} op <strong>BEIDE</strong> GELE vlakken om de oogicoontjes te plaatsen. Zo bevestig je dat je de vlakken hebt bekeken.`+
+                           `<br>• Doe dit ook voor stap 8 en als laatste voor stap 9. Dan kun je verder!`
                 }
             
             },
@@ -1088,29 +1085,33 @@ async function full_script_async_wrapper(){
         type: jsPsychInstructions,
         pages:()=> { 
             
-            return [
+            
             
 
         //Page 1 html   
-         (testing_mode?`<h1>TESTING MODE: ${exp_version}</h1>`:'')  + `<h1>Welkom!</h1>` +
+         let page_1 = (testing_mode?`<h1>TESTING MODE: ${exp_version}</h1>`:'')  + `<h1>Welkom!</h1>` +
         "<p>Je mag de Haringvlietbrug op afstand bedienen!<br>Jij bepaalt of de brug veilig open kan voor de scheepvaart.</p>"+
-         `<img src="imgs/main_imgs/full view.png" style="width:${get_canvas_size()[1] *0.75}px" ></img>` ,
+         `<img src="imgs/main_imgs/full view.png" style="width:${get_canvas_size()[1] *0.75}px" ></img>` 
 
         //Page 2 html  
-        `<img src="imgs/main_imgs/14 Totaal.png" style="width:${get_canvas_size()[1]*0.95}px"></img>`+
+        let page_2 = `<img src="imgs/main_imgs/14 Totaal.png" style="width:${get_canvas_size()[1]*0.95}px"></img>`+
         `<p>Je kan de brug via drie camera's bekijken zoals hierboven.</p>`+
         `<p><strong>Er mag niets tussen de slagbomen staan.</strong><br>Dus geen voetgangers, fietsers, voertuigen, etc.</p>`+
-        `<p>Alleen dan mag de brug open.</p>`,
+        `<p>Alleen dan mag de brug open.</p>`
 
         //Page 3 html 
-        `<img src="imgs/main_imgs/25 Totaal.png" style="width:${get_canvas_size()[1]*0.95}px"></img>`+
+        let page_3 =`<img src="imgs/main_imgs/25 Totaal.png" style="width:${get_canvas_size()[1]*0.95}px"></img>`+
         `<p>Het gebied tussen de slagbomen is hier rood gemarkeerd.</p>`+
-        `<p>In dit rode gebied mag dus niets staan.</p>`,
+        `<p>In dit rode gebied mag dus niets staan.</p>`
 
-        //Page 4 html
-        `<img src="imgs/main_imgs/25 Totaal.png" style="width:${get_canvas_size()[1]*0.95}px"></img>`+
-        `<p>Laten we even oefenen met de camerabeelden.</p>`,
-        ]}
+        //Page 4 html > alleen showen bij systematische viewing groep. 
+        let page_4 =`<img src="imgs/main_imgs/25 Totaal.png" style="width:${get_canvas_size()[1]*0.95}px"></img>`+
+        `<p>Laten we even oefenen met de camerabeelden.</p>`
+
+        return search_condition == 'free' ? [page_1, page_2, page_3, page_4] : [page_1, page_2, page_3] 
+    
+    
+        }
         ,
         button_label_next: () => h2_button_html('Verder >'),
         button_label_previous:() => h2_button_html('< Terug'),
@@ -1134,7 +1135,7 @@ async function full_script_async_wrapper(){
     const sys_view_02 = {
         type: jsPsychHtmlButtonResponse,
         stimulus: () =>  `<img src="imgs/main_imgs/26 Totaal.png" style="width:${get_canvas_size()[1]}px"></img>`+
-        `<p>Je begint met kijken naar de rijbaan (hier blauw gemarkeerd).<br>Eerst links, dan midden, dan rechts.</p>`,
+        `<p>Je begint met kijken naar de rijbaan (hier blauw gemarkeerd).<br>Eerst links (stap 1), dan midden (stap 2), dan rechts (stap 3).</p>`,
         choices: () => [h2_button_html('Oefenen >')],
         data:{
             label:'sys_view_02',
@@ -1144,7 +1145,7 @@ async function full_script_async_wrapper(){
     const sys_view_03 = {
         type: jsPsychHtmlButtonResponse,
         stimulus: () =>  `<img src="imgs/main_imgs/27 Totaal.png" style="width:${get_canvas_size()[1]}px"></img>`+
-        `<p>Dan kijk je naar het fiets-/voetpad (hier groen gemarkeerd).<br>Eerst links, dan midden, dan rechts.</p>`,
+        `<p>Dan kijk je naar het fiets-/voetpad (hier groen gemarkeerd).<br>Eerst links (stap 4), dan midden (stap 5), dan rechts (stap 6).</p>`,
         choices: () => [h2_button_html('Oefenen >')],
         data:{
             label:'sys_view_03',
@@ -1154,7 +1155,7 @@ async function full_script_async_wrapper(){
     const sys_view_04 = {
         type: jsPsychHtmlButtonResponse,
         stimulus: () =>  `<img src="imgs/main_imgs/28 Totaal.png" style="width:${get_canvas_size()[1]}px"></img>`+
-        `<p>Als laatste kijk je naar de randen (hier geel gemarkeerd).<br>Eerst links, dan midden, dan rechts.</p>`,
+        `<p>Als laatste kijk je naar de randen (hier geel gemarkeerd).<br>Eerst links (stap 7), dan midden (stap 8), dan rechts (stap 9).</p>`,
         choices: () => [h2_button_html('Oefenen >')],
         data:{
             label:'sys_view_04',
@@ -1163,7 +1164,7 @@ async function full_script_async_wrapper(){
     const sys_view_05 = {
         type: jsPsychHtmlButtonResponse,
         stimulus: () =>  `<h2 style="margin-bottom:0.1em;margin-top:0em">Goed bezig! Dat waren alle stappen!</h2>` +
-            `<p style="margin-bottom:0em">Met het kijkplan bekijk je dus de 3 camerabeelden steeds van links naar rechts.<br>Eerst de rijbaan.</p>`+
+            `<p style="margin-bottom:0em">Met het kijkplan bekijk je dus de drie camerabeelden steeds van links naar rechts.<br>Eerst de rijbaan.</p>`+
         `<img src="imgs/main_imgs/26 Totaal.png" style="width:${get_canvas_size()[1]*0.6}px"></img>`+
             `<p style="margin-bottom:0em">Dan het fiets-/voetpad.</p>`+
         `<img src="imgs/main_imgs/27 Totaal.png" style="width:${get_canvas_size()[1]*0.6}px"></img>`+
@@ -1184,7 +1185,7 @@ async function full_script_async_wrapper(){
             `<img src="imgs/main_imgs/25 Totaal.png" style="width:${get_canvas_size()[1]*0.8}px"></img>`
             
              
-            let html_syst = `<p style="margin-bottom:0em">Hier nog een reminder: Je bekijkt de beelden steeds van links naar rechts.<br>Eerst de rijbaan.</p>`+
+            let html_syst = `<p style="margin-bottom:0em">Hier nog een reminder: Je bekijkt de drie camerabeelden steeds van links naar rechts.<br>Eerst de rijbaan.</p>`+
         `<img src="imgs/main_imgs/26 Totaal.png" style="width:${get_canvas_size()[1]*0.6}px"></img>`+
             `<p style="margin-bottom:0em">Dan het fiets-/voetpad.</p>`+
         `<img src="imgs/main_imgs/27 Totaal.png" style="width:${get_canvas_size()[1]*0.6}px"></img>`+
@@ -1209,8 +1210,6 @@ async function full_script_async_wrapper(){
                 ]
     }
 
-
-    
 
 
     //...............................
