@@ -80,7 +80,7 @@ async function full_script_async_wrapper(){
     const exp_conditions = ['systematic', 'free']
     const search_condition = jsPsych.randomization.sampleWithoutReplacement(exp_conditions, 1)[0]
 
-    let exp_version = '1_0_0'
+    let exp_version = '1_0_1'
     const exp_id = 'exp_5_v'+exp_version
     console.log("Exp id: ", exp_id)
     
@@ -1409,7 +1409,7 @@ async function full_script_async_wrapper(){
 
     const question_1 = {
         type: jsPsychHtmlButtonResponse,
-        stimulus: () =>  `<p>Heb jij een baan of hobby waarbij je echt goed moet kunnen <i>kijken</i> (bijvoorbeeld beveiliger, radioloog, fotograaf, etc.)?</p>`,
+        stimulus: () =>  `<p>Heb jij een baan of hobby waarbij je echt goed moet kunnen <i>kijken</i> (bijvoorbeeld nautisch operator, wegverkeersleider, beveiliger, radioloog, fotograaf, etc.)?</p>`,
         choices: () => [h2_button_html('Ja'), h2_button_html('Nee'), 
 h2_button_html('Weet ik niet (zeker)'), h2_button_html('Zeg ik liever niet')],
         grid_rows:4,
