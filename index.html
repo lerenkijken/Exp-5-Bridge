@@ -1249,7 +1249,7 @@ async function full_script_async_wrapper(){
                     `<p>Je hebt ${(n_danger_trials+n_safe_trials)} situaties beoordeeld.</p>` +
                     `<h3>Score: ${score_perc}% (${(n_hits+n_correct_rejections)} van de ${(n_danger_trials+n_safe_trials)} goed)</h3>` +
                     `<p>Bij de ${n_danger_trials} gevaarlijke situaties greep je ${n_hits} keer terecht in (${n_misses} keer opende je de brug terwijl er verkeer op stond).</p>` +
-                    `<p>Bij de ${n_safe_trials} veilige situaties opende je ${n_correct_rejections} keer terecht de brug (${n_false_alarms} keer greep onnodig in).</p>` +
+                    `<p>Bij de ${n_safe_trials} veilige situaties opende je ${n_correct_rejections} keer terecht de brug (${n_false_alarms} keer greep je onnodig in).</p>` +
                     `<p>Je bekeek de brug elke keer ongeveer ${(mean_rt/1000).toFixed(1)} seconden.</p>`
          + close_window_text
         },
