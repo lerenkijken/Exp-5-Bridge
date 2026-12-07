@@ -80,7 +80,7 @@ async function full_script_async_wrapper(){
     const exp_conditions = ['systematic', 'free']
     const search_condition = jsPsych.randomization.sampleWithoutReplacement(exp_conditions, 1)[0]
 
-    let exp_version = '1_0_1'
+    let exp_version = '1_0_2'
     const exp_id = 'exp_5_v'+exp_version
     console.log("Exp id: ", exp_id)
     
@@ -1242,12 +1242,15 @@ async function full_script_async_wrapper(){
         type: jsPsychHtmlButtonResponse,
         stimulus: () =>{
             let close_window_text = (url_vars.oid == 'betweter') ? `<h1>Je mag nu de bowser afsluiten!</h1>` : ''
+            
+            let score_perc = Math.round( 100 * (n_hits + n_correct_rejections) / (n_danger_trials+n_safe_trials) )
 
             return  `<h1>Dat was 'm!</h1>` +
-                    `<p>Je hebt alle beelden gecontroleerd!</p>` +
-                    `Je greep in bij ${n_hits} van de ${n_danger_trials} gevaarlijke situaties!<br>` +
-                    `En je hebt de brug ${n_correct_rejections} van de ${n_safe_trials} keer veilig geopend!<br>` +
-                    `Je bekeek de brug elke keer ongeveer ${(mean_rt/1000).toFixed(1)} seconden.`
+                    `<p>Je hebt ${(n_danger_trials+n_safe_trials)} situaties beoordeeld.</p>` +
+                    `<h3>Score: ${score_perc}% (${(n_hits+n_correct_rejections)} van de ${(n_danger_trials+n_safe_trials)} goed)</h3>` +
+                    `<p>Bij de ${n_danger_trials} gevaarlijke situaties greep je ${n_hits} keer terecht in (${n_misses} keer opende je de brug terwijl er verkeer op stond).</p>` +
+                    `<p>Bij de ${n_safe_trials} veilige situaties opende je ${n_correct_rejections} keer terecht de brug (${n_false_alarms} keer greep onnodig in).</p>` +
+                    `<p>Je bekeek de brug elke keer ongeveer ${(mean_rt/1000).toFixed(1)} seconden.</p>`
          + close_window_text
         },
         grid_rows:2,
